@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>AnyTab – Tabs &amp; Noten aus jedem Programm öffnen, abspielen und bearbeiten</title>
+    <meta name="description" content="AnyTab öffnet Guitar Pro, Finale, MuseScore, Dorico, Capella, TuxGuitar, Power Tab, MusicXML, MIDI, PDF und viele weitere Formate direkt im Browser – mit Player, Stimmgerät und Editor. Kostenlos, ohne Anmeldung, offline nutzbar. Entwickelt mit Musiklehrern.">
+    <meta name="keywords" content="Guitar Pro öffnen, Finale Datei öffnen, gp5 öffnen, Tabulatur Programm, Noten Programm online, MusicXML Viewer, TuxGuitar online, Power Tab öffnen, MuseScore öffnen, Dorico öffnen, Capella öffnen, Tab Editor, Gitarre Tabs, Stimmgerät, PWA">
+    <meta name="author" content="Andreas Baberowski-Adelmann">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2c47c9">
+    <link rel="canonical" href="https://adelmann.github.io/anytab-landing/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://adelmann.github.io/anytab-landing/">
+    <meta property="og:title" content="AnyTab – Jede Tab. Jedes Programm. Eine App.">
+    <meta property="og:description" content="Guitar Pro, Finale, MuseScore, Dorico, MusicXML, PDF und mehr direkt im Browser öffnen, abspielen und bearbeiten – lokal, offline und kostenlos.">
+    <meta property="og:image" content="https://adelmann.github.io/anytab-landing/screenshots/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="de_DE">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AnyTab – Jede Tab. Jedes Programm. Eine App.">
+    <meta name="twitter:description" content="Tabs und Noten aus (fast) jedem Programm im Browser öffnen, abspielen und bearbeiten – lokal, offline, kostenlos.">
+    <meta name="twitter:image" content="https://adelmann.github.io/anytab-landing/screenshots/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AnyTab",
+        "url": "https://anytab.szene-radar.de/",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Musik, Notation, Tabulatur",
+        "operatingSystem": "Web, Android, iOS, Windows, macOS, Linux",
+        "browserRequirements": "Aktueller Browser (Chrome, Edge, Firefox oder Safari)",
+        "description": "Web-App zum Öffnen, Abspielen und Bearbeiten von Tabulaturen und Noten aus Guitar Pro, Finale, MuseScore, Dorico, Capella, TuxGuitar, Power Tab, MusicXML, MIDI, PDF und weiteren Formaten. Läuft lokal im Browser und offline.",
+        "image": "https://adelmann.github.io/anytab-landing/icon-192.png",
+        "screenshot": [
+            "https://adelmann.github.io/anytab-landing/screenshots/desktop-partitur.webp",
+            "https://adelmann.github.io/anytab-landing/screenshots/desktop-formate.webp",
+            "https://adelmann.github.io/anytab-landing/screenshots/handy-stimmgeraet.webp"
+        ],
+        "softwareVersion": "0.6.1",
+        "inLanguage": "de",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+        },
+        "featureList": [
+            "Guitar Pro 3–8, TuxGuitar, Power Tab öffnen",
+            "Finale, MuseScore, Dorico, Capella, TablEdit öffnen",
+            "MusicXML, MIDI, ABC, ChordPro, Text-Tabs öffnen",
+            "PDF-Import inklusive gescannter Tabs",
+            "Player mit Mixer, Loop und Metronom",
+            "Stimmgerät und Akkordübersicht",
+            "Editor mit Griffbrett, Klaviatur und Drum-Pads",
+            "Speichern in 20 Formatversionen mit Verlustanalyse",
+            "Drucken und PDF-Export",
+            "Offline nutzbar, installierbar als App"
+        ],
+        "author": {
+            "@type": "Person",
+            "name": "Andreas Baberowski-Adelmann"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "Was kostet AnyTab?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Nichts. AnyTab ist kostenlos und braucht keine Anmeldung. Wer das Projekt unterstützen möchte, kann freiwillig über PayPal spenden." }
+        },{
+            "@type": "Question",
+            "name": "Werden meine Dateien hochgeladen?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Nein. AnyTab läuft vollständig im Browser. Die Bibliothek liegt auf deinem Gerät, Dateien werden an keinen Server geschickt." }
+        },{
+            "@type": "Question",
+            "name": "Kann AnyTab Finale-Dateien öffnen?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja. AnyTab öffnet Finale- und PrintMusic-Dateien (.musx sowie .mus ab Finale 98) mit Noten, Liedtext, Akkorden, Dynamik und Artikulationen. Finale 97 und älter wird erkannt und mit einem Export-Tipp beantwortet." }
+        },{
+            "@type": "Question",
+            "name": "Funktioniert AnyTab ohne Internet?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja. Nach dem ersten Laden funktioniert AnyTab offline – im Browser und als installierte App." }
+        },{
+            "@type": "Question",
+            "name": "Was ist mit Sibelius und Notion?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Diese Formate sind nicht offengelegt bzw. verschlüsselt. AnyTab erkennt die Dateien und erklärt Schritt für Schritt, wie man sie als MusicXML exportiert – die öffnet AnyTab dann vollständig." }
+        }]
+    }
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #2c47c9;
+            --primary-dark: #22389f;
+            --violet: #6d3fd8;
+            --primary-light: #e7eafc;
+            --text-dark: #171a2b;
+            --text-light: #5d6278;
+            --background: #f6f7fc;
+            --white: #ffffff;
+            --border: #e2e5f1;
+            --ok: #1f9d5b;
+            --gradient: linear-gradient(135deg, #2c47c9 0%, #6d3fd8 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--background);
+        }
+
+        img { max-width: 100%; display: block; }
+        a { color: var(--primary); }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.9rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .logo {
+            font-size: 1.5rem; font-weight: 700; color: var(--text-dark);
+            text-decoration: none; display: flex; align-items: center; gap: 0.6rem;
+        }
+        .logo img { width: 38px; height: 38px; border-radius: 9px; }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links .nav-cta {
+            background: var(--gradient); color: var(--white); padding: 0.5rem 1.1rem; border-radius: 50px;
+        }
+        .nav-links .nav-cta:hover { color: var(--white); opacity: 0.9; }
+
+        /* Buttons */
+        .cta-button {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            background: var(--gradient); color: var(--white);
+            padding: 1rem 2rem; border-radius: 50px; text-decoration: none;
+            font-weight: 600; font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 24px rgba(44, 71, 201, 0.35);
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(44, 71, 201, 0.45); }
+        .cta-button svg { width: 22px; height: 22px; }
+        .ghost-button {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 1rem 1.6rem; border-radius: 50px; text-decoration: none;
+            font-weight: 600; color: var(--primary); border: 2px solid var(--primary-light); background: var(--white);
+        }
+        .ghost-button:hover { border-color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            padding: 130px 2rem 80px;
+            background:
+                radial-gradient(circle at 85% 10%, rgba(109, 63, 216, 0.18), transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(44, 71, 201, 0.14), transparent 45%),
+                linear-gradient(180deg, #eef0fb 0%, var(--background) 100%);
+        }
+        .hero .container { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center; }
+        .eyebrow {
+            display: inline-block; font-size: 0.9rem; font-weight: 600; color: var(--primary);
+            background: var(--white); border: 1px solid var(--border); padding: 0.3rem 0.9rem; border-radius: 50px; margin-bottom: 1.2rem;
+        }
+        .hero h1 { font-size: 3.4rem; font-weight: 800; line-height: 1.08; margin-bottom: 1.3rem; }
+        .hero h1 span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero .tagline { font-size: 1.3rem; color: var(--text-light); margin-bottom: 2rem; max-width: 540px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem; }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; list-style: none; color: var(--text-light); font-size: 0.95rem; }
+        .hero-badges li::before { content: "✓"; color: var(--ok); font-weight: 700; margin-right: 0.4rem; }
+        .hero-image img { width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgba(23, 26, 43, 0.18)); }
+
+        /* Format strip */
+        .format-strip { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.4rem 2rem; }
+        .format-strip .container { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; justify-content: center; align-items: center; color: var(--text-light); font-weight: 600; }
+        .format-strip strong { color: var(--text-dark); }
+
+        /* Sections */
+        section { padding: 100px 2rem; }
+        .section-title { text-align: center; margin-bottom: 3.5rem; }
+        .section-title h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
+        .section-title p { font-size: 1.2rem; color: var(--text-light); max-width: 680px; margin: 0 auto; }
+
+        /* Teachers */
+        .teachers { background: var(--gradient); color: var(--white); }
+        .teachers .container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .teachers h2 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 1.2rem; }
+        .teachers p { font-size: 1.15rem; opacity: 0.92; margin-bottom: 1rem; }
+        .teacher-points { list-style: none; display: grid; gap: 1rem; }
+        .teacher-points li {
+            background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px; padding: 1.1rem 1.3rem;
+        }
+        .teacher-points strong { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
+        .teacher-points span { opacity: 0.9; }
+
+        /* Features */
+        .features { background: var(--white); }
+        .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .feature-card {
+            background: var(--background); padding: 1.8rem 1.5rem; border-radius: 20px;
+            border: 1px solid var(--border); transition: transform 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-4px); }
+        .feature-icon {
+            width: 56px; height: 56px; background: var(--gradient); border-radius: 16px;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; font-size: 1.6rem;
+        }
+        .feature-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .feature-card p { color: var(--text-light); font-size: 0.97rem; }
+
+        /* Formats */
+        .formats { background: var(--background); }
+        .format-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .format-group { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; }
+        .format-group h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+        .format-group > p { color: var(--text-light); margin-bottom: 1rem; font-size: 0.97rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+        .chips li {
+            background: var(--primary-light); color: var(--primary-dark); border-radius: 10px;
+            padding: 0.35rem 0.75rem; font-size: 0.93rem; font-weight: 600;
+        }
+        .chips li small { font-weight: 400; opacity: 0.8; margin-left: 0.25rem; }
+        .chips.muted li { background: #f0f1f5; color: var(--text-light); }
+        .format-note { text-align: center; margin-top: 2rem; color: var(--text-light); }
+
+        /* Steps */
+        .how-it-works { background: var(--white); }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .step { text-align: center; padding: 0 1rem; }
+        .step-number {
+            width: 64px; height: 64px; border-radius: 50%; background: var(--gradient); color: var(--white);
+            font-size: 1.6rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;
+        }
+        .step h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .step p { color: var(--text-light); }
+
+        /* App / PWA */
+        .pwa { background: linear-gradient(135deg, #171a2b 0%, #1f2456 100%); color: var(--white); overflow: hidden; }
+        .pwa .container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
+        .pwa h2 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 1rem; }
+        .pwa p { color: #d6d8f5; font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .pwa ul { list-style: none; display: grid; gap: 0.7rem; margin-bottom: 2rem; }
+        .pwa li { padding-left: 1.8rem; position: relative; color: #eef0ff; }
+        .pwa li::before { content: "✓"; position: absolute; left: 0; color: #9ee6a8; font-weight: 700; }
+        .install-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 1.2rem 1.4rem; font-size: 0.95rem; color: #d6d8f5; }
+        .install-box strong { color: var(--white); }
+        .install-box div + div { margin-top: 0.5rem; }
+        .phones { display: flex; gap: 1.2rem; justify-content: center; align-items: center; }
+        .phone {
+            width: 31%; max-width: 240px; aspect-ratio: 780 / 1688; border-radius: 32px; background: #0b0b0d; padding: 9px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 2px #3a3a40 inset;
+        }
+        .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; }
+        .phone:nth-child(2) { transform: translateY(-24px); }
+        .phone:nth-child(1), .phone:nth-child(3) { transform: translateY(20px); }
+
+        /* Screenshots */
+        .screenshots { background: var(--background); }
+        .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .shot { margin: 0; background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: zoom-in; transition: transform 0.2s, box-shadow 0.2s; }
+        .shot:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(23, 26, 43, 0.12); }
+        .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; width: 100%; }
+        .shot figcaption { padding: 0.9rem 1.1rem; font-size: 0.95rem; color: var(--text-light); }
+        .shot figcaption strong { display: block; color: var(--text-dark); font-size: 1rem; }
+
+        .lightbox { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+        .lightbox::backdrop { background: rgba(10, 12, 24, 0.85); }
+        .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 12px; margin: 0 auto; }
+        .lightbox p { color: #fff; text-align: center; margin-top: 0.8rem; }
+        .lightbox button {
+            position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: none;
+            background: rgba(255,255,255,0.15); color: #fff; font-size: 1.5rem; cursor: pointer;
+        }
+
+        /* FAQ */
+        .faq { background: var(--white); }
+        .faq .container { max-width: 820px; }
+        .faq details { border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1rem; background: var(--background); }
+        .faq summary { font-weight: 600; font-size: 1.08rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; color: var(--primary); font-size: 1.4rem; line-height: 1; }
+        .faq details[open] summary::after { content: "–"; }
+        .faq details p { margin-top: 0.8rem; color: var(--text-light); }
+
+        /* CTA */
+        .cta-section { background: linear-gradient(180deg, var(--background) 0%, #e3e6fa 100%); text-align: center; }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-section p { font-size: 1.2rem; color: var(--text-light); margin-bottom: 2rem; }
+
+        /* Footer */
+        footer { background: var(--text-dark); color: #c9cbe0; padding: 60px 2rem 30px; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+        .footer-brand h3 { color: var(--white); font-size: 1.4rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
+        .footer-brand img { width: 30px; height: 30px; border-radius: 7px; }
+        .footer-links h4 { color: var(--white); margin-bottom: 0.8rem; }
+        .footer-links ul { list-style: none; display: grid; gap: 0.4rem; }
+        .footer-links a { color: #c9cbe0; text-decoration: none; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.9rem; }
+        .footer-bottom a { color: #c9cbe0; }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 860px) {
+            .nav-links li:not(:last-child) { display: none; }
+            .hero .container, .teachers .container, .pwa .container { grid-template-columns: 1fr; }
+            .hero { padding-top: 110px; }
+            .hero h1 { font-size: 2.5rem; }
+            .format-groups, .steps { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; gap: 1.5rem; }
+            section { padding: 70px 1.25rem; }
+            .section-title h2, .teachers h2, .pwa h2, .cta-section h2 { font-size: 2rem; }
+        }
+        @media (max-width: 560px) {
+            nav { padding: 0.8rem 1rem; }
+            .features-grid, .gallery { grid-template-columns: 1fr; }
+            .hero { padding: 100px 1rem 60px; }
+            .hero h1 { font-size: 2.1rem; }
+            .cta-button, .ghost-button { width: 100%; justify-content: center; }
+            .phones { gap: 0.6rem; }
+            .phone { border-radius: 22px; padding: 6px; }
+            .phone img { border-radius: 17px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="icon-192.png" alt="AnyTab Logo">
+                AnyTab
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Funktionen</a></li>
+                <li><a href="#formate">Formate</a></li>
+                <li><a href="#app">App</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="https://anytab.szene-radar.de/" class="nav-cta">AnyTab öffnen</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="eyebrow">Für Gitarre, Bass, Schlagzeug, Klavier &amp; Gesang</span>
+                <h1>Jede Tab. Jedes Programm. <span>Eine App.</span></h1>
+                <p class="tagline">Guitar Pro, Finale, MuseScore, Dorico, MusicXML oder ein eingescanntes PDF – AnyTab öffnet es direkt im Browser, spielt es ab und lässt dich daran weiterarbeiten.</p>
+                <div class="hero-actions">
+                    <a href="https://anytab.szene-radar.de/" class="cta-button">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        Kostenlos im Browser öffnen
+                    </a>
+                    <a href="#formate" class="ghost-button">Welche Formate?</a>
+                </div>
+                <ul class="hero-badges">
+                    <li>Ohne Anmeldung</li>
+                    <li>Dateien bleiben auf deinem Gerät</li>
+                    <li>Läuft offline</li>
+                    <li>Als App installierbar</li>
+                </ul>
+            </div>
+            <div class="hero-image">
+                <img src="screenshots/hero.webp" alt="AnyTab auf Laptop und Handy: Partitur mit Noten und Tabulatur" width="1200" height="626">
+            </div>
+        </div>
+    </section>
+
+    <!-- Format strip -->
+    <div class="format-strip">
+        <div class="container">
+            <strong>Öffnet:</strong>
+            <span>Guitar Pro</span><span>Finale</span><span>MuseScore</span><span>Dorico</span><span>Capella</span><span>TuxGuitar</span><span>Power Tab</span><span>MusicXML</span><span>MIDI</span><span>PDF</span><span>…und mehr</span>
+        </div>
+    </div>
+
+    <!-- Teachers -->
+    <section class="teachers" id="musiklehrer">
+        <div class="container">
+            <div>
+                <h2>Entwickelt zusammen mit Musiklehrern</h2>
+                <p>AnyTab entsteht in enger Zusammenarbeit mit Musiklehrern. Ihre Unterrichtsmaterialien sind der Maßstab: Was im Unterricht auf den Tisch kommt, muss AnyTab öffnen können – und zwar richtig.</p>
+                <p>Deshalb gibt es Funktionen, die man im Alltag mit Schülern wirklich braucht, statt eines weiteren Notenprogramms mit tausend Menüs.</p>
+            </div>
+            <ul class="teacher-points">
+                <li><strong>Alte Bestände retten</strong><span>Arrangements aus Finale, Capella oder Power Tab, die sich sonst nirgends mehr öffnen lassen.</span></li>
+                <li><strong>Material weitergeben</strong><span>Als PDF drucken oder im passenden Format speichern – ohne dass beim Export heimlich etwas verloren geht.</span></li>
+                <li><strong>Direkt im Unterricht</strong><span>Stimmgerät, Akkordübersicht, Tempo, Loop und Transponieren – am Laptop oder auf dem Handy.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Alles, was du mit Tabs und Noten machst</h2>
+                <p>Öffnen, anhören, üben, bearbeiten, drucken und weitergeben – in einer App.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📂</div>
+                    <h3>Öffnet (fast) alles</h3>
+                    <p>Rund 15 Programme und Formate – von Guitar Pro bis Finale, jede Version einzeln erkannt.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">▶️</div>
+                    <h3>Player mit Mixer</h3>
+                    <p>Mute, Solo und Lautstärke je Spur, Tempo, Loop, Einzähler und Metronom.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎚️</div>
+                    <h3>Stimmgerät</h3>
+                    <p>Über das Mikrofon, passend zur Stimmung der Spur – Drop D, Bass, 7-Saiter oder chromatisch.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎸</div>
+                    <h3>Akkordübersicht</h3>
+                    <p>Alle Akkorde des Songs als Griffbild – aus der Datei oder als passender Standardgriff.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3>Editor im Guitar-Pro-Stil</h3>
+                    <p>Griffbrett, Klaviatur, Ziffernblock und Drum-Pads, Undo/Redo und Tastaturkürzel.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔁</div>
+                    <h3>Transponieren &amp; Capo</h3>
+                    <p>Ganze Songs oder Auswahl transponieren – Akkorde inklusive. Capo umrechnen auf Knopfdruck.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Ehrlich speichern</h3>
+                    <p>20 Formatversionen. Geht etwas verloren, sagt AnyTab vorher was und wo – das Original bleibt.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖨️</div>
+                    <h3>Drucken &amp; PDF</h3>
+                    <p>Spuren, Darstellung, Größe, Papier und Ausrichtung wählen – drucken oder als echtes PDF speichern.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formats -->
+    <section class="formats" id="formate">
+        <div class="container">
+            <div class="section-title">
+                <h2>Unterstützte Formate</h2>
+                <p>Jede Formatversion wird einzeln erkannt und automatisch gegen einen umfangreichen Testkorpus geprüft – teils gegen die Originalprogramme.</p>
+            </div>
+            <div class="format-groups">
+                <div class="format-group">
+                    <h3>Tabulatur-Programme</h3>
+                    <p>Öffnen und – wo möglich – in derselben Version zurückspeichern.</p>
+                    <ul class="chips">
+                        <li>Guitar Pro 3, 4, 5<small>.gp3 .gp4 .gp5</small></li>
+                        <li>Guitar Pro 6<small>.gpx</small></li>
+                        <li>Guitar Pro 7 &amp; 8<small>.gp</small></li>
+                        <li>TuxGuitar<small>.tg</small></li>
+                        <li>Power Tab<small>.ptb</small></li>
+                        <li>TablEdit 3<small>.tef</small></li>
+                    </ul>
+                </div>
+                <div class="format-group">
+                    <h3>Notensatz-Programme</h3>
+                    <p>Auch ältere Dateien, die sonst kaum noch jemand öffnen kann.</p>
+                    <ul class="chips">
+                        <li>Finale &amp; PrintMusic<small>.musx, .mus ab Finale 98</small></li>
+                        <li>MuseScore<small>.mscz .mscx</small></li>
+                        <li>Dorico<small>.dorico</small></li>
+                        <li>Capella<small>.capx .cap</small></li>
+                    </ul>
+                </div>
+                <div class="format-group">
+                    <h3>Austauschformate &amp; Text</h3>
+                    <p>Vom Profi-Standard bis zum Tab aus dem Internet.</p>
+                    <ul class="chips">
+                        <li>MusicXML<small>.musicxml .xml .mxl</small></li>
+                        <li>MIDI &amp; Karaoke<small>.mid .kar</small></li>
+                        <li>ABC-Notation<small>.abc</small></li>
+                        <li>ChordPro<small>.cho .chopro</small></li>
+                        <li>Text-Tabs<small>Ultimate-Guitar-Stil</small></li>
+                        <li>AlphaTex<small>.atex</small></li>
+                    </ul>
+                </div>
+                <div class="format-group">
+                    <h3>PDF – auch eingescannt</h3>
+                    <p>Text-Tabs, Tab-Notensatz und gescannte Seiten werden zur bearbeitbaren Tabulatur – mit Stimmung, Capo, Taktart und Techniken. Unsichere Ziffern markiert AnyTab zum Nachprüfen.</p>
+                    <ul class="chips">
+                        <li>PDF<small>.pdf</small></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="format-groups" style="margin-top:1.5rem">
+                <div class="format-group">
+                    <h3>Speichern als</h3>
+                    <p>20 Formatversionen – mit Verlustanalyse vor jedem Speichern.</p>
+                    <ul class="chips">
+                        <li>Guitar Pro 3/4/5/7–8</li>
+                        <li>TuxGuitar 1.0–2.0</li>
+                        <li>MusicXML 3.1/4.0</li>
+                        <li>MIDI</li>
+                        <li>Text-Tab</li>
+                        <li>AlphaTex</li>
+                        <li>PDF (Notenbild)</li>
+                    </ul>
+                </div>
+                <div class="format-group">
+                    <h3>Erkannt – mit Anleitung</h3>
+                    <p>Nicht offengelegte oder verschlüsselte Formate erkennt AnyTab und erklärt, wie man sie als MusicXML exportiert.</p>
+                    <ul class="chips muted">
+                        <li>Sibelius</li>
+                        <li>Notion</li>
+                        <li>Guitar Pro 1/2</li>
+                        <li>Power Tab 2</li>
+                        <li>Finale 97 und älter</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="format-note">Die vollständige Liste mit jeder Version steht in der App unter „Unterstützte Formate“ – mit Suche.</p>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works" id="so-gehts">
+        <div class="container">
+            <div class="section-title">
+                <h2>So einfach geht's</h2>
+                <p>Keine Installation, kein Konto. Einfach loslegen.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Datei öffnen</h3>
+                    <p>Datei auswählen, ins Fenster ziehen oder Tab-Text einfügen. AnyTab erkennt Format und Version automatisch.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Anhören &amp; üben</h3>
+                    <p>Mit Mixer, Tempo und Loop die schwierige Stelle üben – Stimmgerät und Akkorde immer griffbereit.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Bearbeiten &amp; weitergeben</h3>
+                    <p>Anpassen, transponieren und im passenden Format speichern, teilen oder als PDF drucken.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App / PWA -->
+    <section class="pwa" id="app">
+        <div class="container">
+            <div>
+                <h2>Als App – auch offline</h2>
+                <p>AnyTab ist eine Progressive Web App. Du installierst sie direkt aus dem Browser – ohne App-Store – auf Handy, Tablet oder Computer.</p>
+                <ul>
+                    <li>Nach dem ersten Laden ohne Internet nutzbar – im Proberaum genauso wie im Zug</li>
+                    <li>Deine Bibliothek liegt nur auf deinem Gerät, mit Backup als ZIP</li>
+                    <li>Dateien direkt mit AnyTab öffnen und dorthin zurückspeichern</li>
+                    <li>Dateien und Tab-Texte aus anderen Apps an AnyTab teilen (Android, Chrome/Edge)</li>
+                    <li>Eigene Handy-Oberfläche mit Griffbrett, Pads und Klaviatur</li>
+                </ul>
+                <div class="install-box">
+                    <div><strong>Android &amp; Computer (Chrome, Edge):</strong> In AnyTab auf „Installieren“ tippen.</div>
+                    <div><strong>iPhone &amp; iPad (Safari):</strong> Teilen-Menü → „Zum Home-Bildschirm“.</div>
+                </div>
+            </div>
+            <div class="phones">
+                <div class="phone"><img src="screenshots/handy-willkommen.webp" alt="AnyTab auf dem Handy: Willkommen-Ansicht mit Formaten" loading="lazy"></div>
+                <div class="phone"><img src="screenshots/handy-stimmgeraet.webp" alt="AnyTab auf dem Handy: Stimmgerät" loading="lazy"></div>
+                <div class="phone"><img src="screenshots/handy-drums.webp" alt="AnyTab auf dem Handy: Schlagzeug-Editor mit Pads" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <div class="section-title">
+                <h2>So sieht AnyTab aus</h2>
+                <p>Klick auf ein Bild für die große Ansicht.</p>
+            </div>
+            <div class="gallery">
+                <figure class="shot"><img src="screenshots/desktop-partitur.webp" alt="Partitur mit Noten und Tabulatur" loading="lazy"><figcaption><strong>Ansehen &amp; abspielen</strong>Noten und Tab mit Player, Tempo und Loop.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-mixer.webp" alt="Mixer während der Wiedergabe" loading="lazy"><figcaption><strong>Mixer</strong>Spuren stumm, solo oder leiser schalten.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-stimmgeraet.webp" alt="Stimmgerät" loading="lazy"><figcaption><strong>Stimmgerät</strong>Passend zur Stimmung der aktiven Spur.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-akkorde.webp" alt="Akkordübersicht mit Griffbildern" loading="lazy"><figcaption><strong>Akkordübersicht</strong>Alle Akkorde des Songs als Griffbild.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-editor.webp" alt="Editor mit Griffbrett" loading="lazy"><figcaption><strong>Editor</strong>Mit Griffbrett, Inspektor und Undo/Redo.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-klavier.webp" alt="Klavierspur mit Klaviatur" loading="lazy"><figcaption><strong>Klavier &amp; Gesang</strong>Notensystem mit Klaviatur-Eingabe.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-speichern.webp" alt="Speichern-Dialog mit Verlustanalyse" loading="lazy"><figcaption><strong>Speichern mit Verlustanalyse</strong>Vorher sehen, was im Zielformat fehlt.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-drucken-pdf.webp" alt="Druckdialog mit PDF-Export" loading="lazy"><figcaption><strong>Drucken &amp; PDF</strong>Mit Vorschau, Papier und Ausrichtung.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-formate.webp" alt="Übersicht der unterstützten Formate" loading="lazy"><figcaption><strong>Unterstützte Formate</strong>Jede Version mit Öffnen und Speichern.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-willkommen.webp" alt="Willkommen-Ansicht" loading="lazy"><figcaption><strong>Schneller Start</strong>Datei öffnen, Text einfügen oder neu beginnen.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/desktop-dunkel.webp" alt="Dunkles Design" loading="lazy"><figcaption><strong>Dunkles Design</strong>Für den Auftritt oder die späte Probe.</figcaption></figure>
+                <figure class="shot"><img src="screenshots/app-handy.webp" alt="AnyTab als App auf dem Handy: Willkommen, Stimmgerät und Akkordübersicht" loading="lazy"><figcaption><strong>Auch am Handy</strong>Als App installiert – Stimmgerät und Akkorde unterwegs.</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Screenshot groß">
+        <button type="button" aria-label="Schließen" onclick="this.closest('dialog').close()">×</button>
+        <img src="" alt="">
+        <p></p>
+    </dialog>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Häufige Fragen</h2>
+            </div>
+            <details>
+                <summary>Was kostet AnyTab?</summary>
+                <p>Nichts. AnyTab ist kostenlos und braucht keine Anmeldung. Wer das Projekt unterstützen möchte, kann in der App freiwillig über PayPal spenden.</p>
+            </details>
+            <details>
+                <summary>Werden meine Dateien hochgeladen?</summary>
+                <p>Nein. AnyTab läuft vollständig in deinem Browser. Die Bibliothek liegt auf deinem Gerät, Dateien werden an keinen Server geschickt. Auch das Stimmgerät wertet das Mikrofon nur lokal aus.</p>
+            </details>
+            <details>
+                <summary>Kann AnyTab Finale-Dateien öffnen?</summary>
+                <p>Ja – Finale und PrintMusic (.musx sowie .mus ab Finale 98) mit Noten, Liedtext, Akkorden, Dynamik, Artikulationen und Sprungzeichen. Finale 97 und älter wird erkannt und mit einem Export-Tipp beantwortet.</p>
+            </details>
+            <details>
+                <summary>Was ist mit Sibelius und Notion?</summary>
+                <p>Diese Formate sind nicht offengelegt bzw. verschlüsselt. AnyTab erkennt die Dateien und erklärt Schritt für Schritt, wie man sie als MusicXML exportiert – die öffnet AnyTab dann vollständig.</p>
+            </details>
+            <details>
+                <summary>Funktioniert AnyTab ohne Internet?</summary>
+                <p>Ja. Nach dem ersten Laden funktioniert AnyTab offline – im Browser und als installierte App. Zusätzliche Klänge (SoundFonts) lädst du bei Bedarf einmal herunter.</p>
+            </details>
+            <details>
+                <summary>Geht beim Speichern in ein anderes Format etwas verloren?</summary>
+                <p>Manchmal – nicht jedes Format kann alles. AnyTab prüft das vor jedem Speichern und zeigt dir genau, was wo fehlen würde. Du entscheidest, und das Original bleibt in der Bibliothek immer erhalten.</p>
+            </details>
+            <details>
+                <summary>Auf welchen Geräten läuft AnyTab?</summary>
+                <p>In jedem aktuellen Browser auf Windows, macOS, Linux, Android, iPhone und iPad. Auf dem Handy gibt es eine eigene, für Touch optimierte Oberfläche.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Probier's mit deiner eigenen Datei</h2>
+            <p>Kostenlos, ohne Anmeldung – und deine Dateien bleiben bei dir.</p>
+            <a href="https://anytab.szene-radar.de/" class="cta-button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                AnyTab jetzt öffnen
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><img src="icon-192.png" alt="">AnyTab</h3>
+                    <p>Tabs und Noten aus (fast) jedem Programm öffnen, abspielen und bearbeiten – lokal im Browser. Entwickelt zusammen mit Musiklehrern.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>AnyTab</h4>
+                    <ul>
+                        <li><a href="https://anytab.szene-radar.de/">App öffnen</a></li>
+                        <li><a href="#formate">Formate</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Rechtliches</h4>
+                    <ul>
+                        <li><a href="impressum.html">Impressum</a></li>
+                        <li><a href="datenschutz.html">Datenschutz</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AnyTab · <a href="https://szene-radar.de">szene-radar.de</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var box = document.getElementById('lightbox');
+            if (!box || typeof box.showModal !== 'function') return;
+            var img = box.querySelector('img');
+            var cap = box.querySelector('p');
+            document.querySelectorAll('.shot').forEach(function (fig) {
+                fig.addEventListener('click', function () {
+                    var src = fig.querySelector('img');
+                    img.src = src.src;
+                    img.alt = src.alt;
+                    cap.textContent = fig.querySelector('figcaption strong').textContent;
+                    box.showModal();
+                });
+            });
+            box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+        })();
+    </script>
+</body>
+</html>
